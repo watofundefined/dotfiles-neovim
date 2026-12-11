@@ -68,6 +68,16 @@ require("lazy").setup({
             -- Show paths relative to cwd (falling back to the git root)
             -- instead of Windows' absolute paths.
             path_display = relative_path_display,
+            vimgrep_arguments = {
+                "rg",
+                "--color=never",
+                "--no-heading",
+                "--with-filename",
+                "--line-number",
+                "--column",
+                "--smart-case",
+                "--hidden", -- Allows searching inside hidden folders like .github
+            },
           },
         })
         pcall(require('telescope').load_extension, 'fzf')
