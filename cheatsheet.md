@@ -132,3 +132,12 @@ Runs the request under the cursor in a `.http` file with the `httpyac` CLI (`npm
 | `<leader>he` / `:HttpEnv` | Pick the environment from `http-client(.private).env.json`; remembered per project |
 
 Extracting to its own repo: copy `lua/httpyac/` and call `require("httpyac").setup()`. Tests: `nvim --headless -u NONE -l lua/httpyac/tests/run.lua`.
+
+## Themes (`lua/watscheme.lua`)
+
+| Command | What it does |
+| --- | --- |
+| `:WatScheme Day` | Switch to the Day theme (`rose-pine-dawn`) |
+| `:WatScheme Night` | Switch to the Night theme (`tokyonight-storm`) |
+
+The choice is saved in `stdpath("state")/watscheme` (`~/.local/state/nvim/watscheme`) and restored on the next start; with nothing saved it starts in Night. To change which theme is Day or Night, or a theme's bracket colors (`parens`: `Cursor` for the bracket under the cursor, `MatchParen` for its match), edit `M.themes` in `lua/watscheme.lua`.

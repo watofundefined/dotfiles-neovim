@@ -1,24 +1,6 @@
 -- See also:
 -- - https://lazy.folke.io/spec/examples
 -- - nvim/lua/config/lazy.lua
-local tokyonight_opts = { style = "storm", styles = { comments = { italic = false }, keywords = { italic = false } } }
-
--- macOS only: switch between tokyonight-storm and tokyonight-day to match the system
--- appearance, also while running (on focus and every 5s). Leaves other colorschemes alone.
-local function follow_macos_appearance()
-  local cmd = { "defaults", "read", "-g", "AppleInterfaceStyle" }
-  local function apply(result)
-    if not (vim.g.colors_name or "tokyonight"):find("^tokyonight") then return end
-    -- Prints "Dark" in dark mode; fails (empty stdout) in light mode.
-    local name = (result.stdout or ""):match("Dark") and "tokyonight-storm" or "tokyonight-day"
-    if vim.g.colors_name ~= name then vim.cmd.colorscheme(name) end
-  end
-  apply(vim.system(cmd, { text = true }):wait())
-  local function check() vim.system(cmd, { text = true }, vim.schedule_wrap(apply)) end
-  vim.api.nvim_create_autocmd("FocusGained", { callback = check })
-  vim.uv.new_timer():start(5000, 5000, check)
-end
-
 require("lazy").setup({
   {
       'nvim-telescope/telescope.nvim',
@@ -252,18 +234,14 @@ require("lazy").setup({
   },
   { "tomasky/bookmarks.nvim", opts = {} },
 
-  -- Extra colorschemes (from ThePrimeagen/neovimrc); try with :colorscheme tokyonight-storm / rose-pine
+  -- Colorschemes (from ThePrimeagen/neovimrc). Which one is used: lua/watscheme.lua, set up in init.lua.
   {
     "folke/tokyonight.nvim",
     lazy = false,
     priority = 1000,
     config = function()
-      require("tokyonight").setup(tokyonight_opts)
-      if vim.fn.has("mac") == 1 then
-        follow_macos_appearance()
-      else
-        vim.cmd.colorscheme("tokyonight-storm")
-      end
+      -- No style here: the theme name (e.g. tokyonight-storm) picks it.
+      require("tokyonight").setup({ styles = { comments = { italic = false }, keywords = { italic = false } } })
     end,
   },
   { "rose-pine/neovim", name = "rose-pine", lazy = true },
@@ -272,23 +250,9 @@ require("lazy").setup({
   {
     "folke/zen-mode.nvim",
     keys = { { "<leader>tz", "<cmd>ZenMode<cr>", desc = "Toggle zen mode" } },
-    opts = function()
-      -- Transparent background while in zen mode (tokyonight only); restores the previous state on exit.
-      local was_transparent
-      local function transparent(on)
-        if not (vim.g.colors_name or ""):find("^tokyonight") then return end
-        require("tokyonight").setup(vim.tbl_extend("force", tokyonight_opts, { transparent = on }))
-        vim.cmd.colorscheme(vim.g.colors_name)
-      end
-      return {
-        window = { width = 80, options = { number = false, relativenumber = false, colorcolumn = "0" } },
-        on_open = function()
-          was_transparent = vim.api.nvim_get_hl(0, { name = "Normal" }).bg == nil
-          transparent(true)
-        end,
-        on_close = function() transparent(was_transparent) end,
-      }
-    end,
+    opts = {
+      window = { width = 80, options = { number = false, relativenumber = false, colorcolumn = "0" } },
+    },
   },
 
   {
