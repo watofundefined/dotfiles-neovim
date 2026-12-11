@@ -12,7 +12,7 @@ local gold_cursor = { fg = "#262626", bg = "#ffd700" }
 
 M.themes = {
   Day = {
-    name = "rose-pine-dawn",
+    name = "tokyonight-day",
     parens = { Cursor = gold_cursor },
   },
   Night = {

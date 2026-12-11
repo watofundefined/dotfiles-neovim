@@ -137,7 +137,7 @@ Extracting to its own repo: copy `lua/httpyac/` and call `require("httpyac").set
 
 | Command | What it does |
 | --- | --- |
-| `:WatScheme Day` | Switch to the Day theme (`rose-pine-dawn`) |
+| `:WatScheme Day` | Switch to the Day theme (`tokyonight-day`) |
 | `:WatScheme Night` | Switch to the Night theme (`tokyonight-storm`) |
 
 The choice is saved in `stdpath("state")/watscheme` (`~/.local/state/nvim/watscheme`) and restored on the next start; with nothing saved it starts in Night. To change which theme is Day or Night, or a theme's bracket colors (`parens`: `Cursor` for the bracket under the cursor, `MatchParen` for its match), edit `M.themes` in `lua/watscheme.lua`.
